@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Task Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="top">
+        <h1>Task Dashboard</h1>
+        <div class="stats" id="stats" aria-live="polite"></div>
+    </header>
+
+    <main class="layout">
+        <section class="panel">
+            <h2 id="formTitle">New task</h2>
+            <form id="taskForm" novalidate>
+                <label>Title
+                    <input id="title" maxlength="120" required>
+                </label>
+                <label>Description
+                    <textarea id="description" rows="3" maxlength="1000"></textarea>
+                </label>
+                <div class="row">
+                    <label>Priority
+                        <select id="priority">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </label>
+                    <label>Status
+                        <select id="status">
+                            <option value="todo" selected>To do</option>
+                            <option value="in_progress">In progress</option>
+                            <option value="done">Done</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="row">
+                    <button class="btn primary" id="saveBtn" type="submit">Add task</button>
+                    <button class="btn" id="cancelBtn" type="button" hidden>Cancel</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="panel">
+            <div class="filters" id="filters" role="tablist">
+                <button class="chip active" data-filter="all">All</button>
+                <button class="chip" data-filter="todo">To do</button>
+                <button class="chip" data-filter="in_progress">In progress</button>
+                <button class="chip" data-filter="done">Done</button>
+            </div>
+            <ul class="list" id="list"></ul>
+            <p class="empty" id="empty" hidden>No tasks here yet.</p>
+        </section>
+    </main>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="app.js"></script>
+</body>
+
+</html>
